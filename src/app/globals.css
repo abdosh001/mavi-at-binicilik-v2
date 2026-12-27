@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #173a32;
+  --color-navy-light: #285648;
+  --color-navy-deep: #102820;
+  --color-cream: #faf8f2;
+  --color-cream-warm: #f1eee5;
+  --color-cream-border: #e5dfd1;
+  --color-saddle: #a36e45;
+  --color-saddle-light: #c39264;
+  --color-saddle-dark: #805334;
+  --color-ink: #242a25;
+  --color-muted: #687169;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background-image: radial-gradient(ellipse at 92% 8%, rgba(163, 110, 69, 0.05), transparent 28rem);
+}
+
+.hero-photo {
+  min-height: min(760px, calc(100svh - 36px));
+}
+
+.hero-photo-image { object-position: center 54%; }
+
+.hero-photo-overlay {
+  background-image: linear-gradient(90deg, rgba(12, 31, 26, .82) 0%, rgba(12, 31, 26, .62) 38%, rgba(12, 31, 26, .12) 78%), linear-gradient(0deg, rgba(12, 31, 26, .38), transparent 45%);
+}
+
+.hero-copy { text-shadow: 0 2px 24px rgba(0, 0, 0, .18); }
+
+@media (max-width: 640px) {
+  .hero-photo {
+    min-height: min(760px, calc(100svh - 16px));
+    .hero-photo-image { object-position: 58% center; }
+    .hero-photo-overlay {
+      background-image: linear-gradient(90deg, rgba(12, 31, 26, .8), rgba(12, 31, 26, .5)), linear-gradient(0deg, rgba(12, 31, 26, .16), rgba(12, 31, 26, .16));
+    }
+  }
+}
+
+::selection {
+  background-color: #9c6b3f;
+  color: #f7f3ec;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a[href] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-saddle);
+  outline-offset: 4px;
+}
+
+.hero-enter {
+  animation: hero-enter 850ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.menu-enter {
+  animation: menu-enter 280ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.gallery-item-enter {
+  animation: gallery-item-enter 420ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.lightbox-enter {
+  animation: lightbox-enter 240ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gallery-item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lightbox-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle architectural grain pattern for photography placeholders */
+.photo-placeholder-surface {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(184, 132, 84, 0.14), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(18, 35, 56, 0.08), transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(156, 107, 63, 0.03) 0px,
+      rgba(156, 107, 63, 0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.photo-placeholder-surface-dark {
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(184, 132, 84, 0.18), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(247, 243, 236, 0.06), transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(247, 243, 236, 0.03) 0px,
+      rgba(247, 243, 236, 0.03) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+}
